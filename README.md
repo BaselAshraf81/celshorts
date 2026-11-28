@@ -61,7 +61,7 @@ python skills/celshorts/scripts/cel.py render skills/celshorts/assets/example/st
 
 ## Pipelines
 
-The bundled Python kit is the default. It needs no GPU and no browser. Remotion, HyperFrames and Blender work through the same contract, and every pipeline runs the kit's finish pass (`cel.py finish`), so the old-cartoon look is the same everywhere.
+The bundled Python kit is the default and the tested path. It needs no GPU and no browser. The references also cover Remotion, HyperFrames and Blender through the same contract, and every pipeline uses the kit's finish pass (`cel.py finish`), so the old-cartoon look stays the same.
 
 If you render with another tool, give your agent that tool's own skills too. celshorts decides the look, the timing and the approval gates. The renderer's skills know its API:
 
