@@ -1,0 +1,24 @@
+# The private brief this skill was built from
+meta_prompt.md
+research/
+# Story projects, renders and caches (bulk data, never commit)
+build/
+cel-projects/
+*.mp4
+*.mov
+*.wav
+!skills/celshorts/assets/**/*.wav
+tests/out/
+.celshorts-registry.json
+# Python
+__pycache__/
+*.pyc
+.venv/
+# OS and editor noise
+.DS_Store
+Thumbs.db
+*.log
+node_modules/
+
+# Trail's local graph cache, rebuilt with: trail build --dir .trail/cache
+/.trail/cache/

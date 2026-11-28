@@ -1,0 +1,13 @@
+{
+  "name": "celshorts",
+  "version": "0.1.0",
+  "description": "Write, design and render original animated shorts that look like old hand-inked cartoon cels, drawn entirely in code. Gated stages from script to final audit, with a Python kit that inks, rigs, animates, finishes and renders.",
+  "author": {
+    "name": "Basel Ashraf",
+    "url": "https://baselashraf.com"
+  },
+  "homepage": "https://github.com/BaselAshraf81/celshorts",
+  "repository": "https://github.com/BaselAshraf81/celshorts",
+  "license": "MIT",
+  "keywords": ["animation", "cartoon", "cel", "hand-inked", "video", "shorts", "skill", "python", "remotion"]
+}

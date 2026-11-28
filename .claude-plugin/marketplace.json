@@ -1,0 +1,15 @@
+{
+  "name": "celshorts",
+  "description": "Old hand-inked cartoon shorts, drawn entirely in code.",
+  "owner": {
+    "name": "Basel Ashraf"
+  },
+  "plugins": [
+    {
+      "name": "celshorts",
+      "source": "./",
+      "description": "Old hand-inked cartoon shorts, drawn entirely in code: script, design sheet, shot list, render, sound and a fidelity audit.",
+      "version": "0.1.0"
+    }
+  ]
+}
