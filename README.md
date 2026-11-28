@@ -44,7 +44,7 @@ Every rule is a number: ink 3 to 5 px wide in `#170b08`, a new picture about eve
 
 ## Sound
 
-- **Narration:** your own recording, a script for you to record, an AI narrator, or captions only. For AI voices, connect ElevenLabs (in Claude Code: `claude mcp add --transport http elevenlabs https://api.elevenlabs.io/v1/mcp`) or run a free local voice model. Original voices only: it never clones a real person.
+- **Narration:** your own recording, a script for you to record, an AI narrator, or captions only. For AI voices, connect ElevenLabs (in Claude Code: `claude mcp add --transport http elevenlabs https://api.elevenlabs.io/v1/mcp`) or run a free local voice model. Original voices, or your own cloned voice, never anyone else's.
 - **Effects:** every whip, shock, impact and reveal gets one, peaking on its frame. They come from your pack, a pack generated for the story, or effects the kit synthesises.
 - **Music:** optional, mixed under the voice.
 
