@@ -63,6 +63,12 @@ python skills/celshorts/scripts/cel.py render skills/celshorts/assets/example/st
 
 The bundled Python kit is the default. It needs no GPU and no browser. Remotion, HyperFrames and Blender work through the same contract, and every pipeline runs the kit's finish pass (`cel.py finish`), so the old-cartoon look is the same everywhere.
 
+If you render with another tool, give your agent that tool's own skills too. celshorts decides the look, the timing and the approval gates. The renderer's skills know its API:
+
+- Remotion: `npx skills add remotion-dev/skills` (or `npx remotion skills add` inside a Remotion project)
+- HyperFrames: `npx skills add heygen-com/hyperframes`
+- Blender: a Blender Python (bpy) skill or MCP server, if your agent has one
+
 ## What's inside
 
 ```

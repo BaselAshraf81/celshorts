@@ -38,7 +38,7 @@ Whatever draws the frames, the video must meet all of these. The kit meets them 
 1. If two fit, pick the one higher in the table.
 2. Ask before installing anything. `cel.py doctor` shows what the Python kit has.
 3. Every pipeline uses the kit's finish (`cel.py finish`), so the old-cartoon pass is identical everywhere.
-4. Combine with other skills where they exist: the official Remotion skills (`npx skills add remotion-dev/skills`) and the HyperFrames skills (`npx skills add heygen-com/hyperframes`) for setup, API details and rendering. This skill decides the look, the timing and the gates. Theirs decide how to use their tool.
+4. Load the chosen renderer's own skills: the official Remotion skills (`npx skills add remotion-dev/skills`), the HyperFrames skills (`npx skills add heygen-com/hyperframes`), or a Blender Python skill or MCP server, for setup, API details and rendering. This skill decides the look, the timing and the gates. Theirs decide how to use their tool.
 
 ## 3. Python kit
 

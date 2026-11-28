@@ -11,7 +11,8 @@ Contents: 1 How agents use this skill, 2 Model strength, 3 System prompt, 4 Cont
 3. **Stay in the stages.** Never skip a user gate, even when the user seems in a hurry. If they say "just make it", confirm once that they want to skip the reviews, then run the gates as self-checks and still show the script, design sheet and contact sheet in the final report.
 4. **With the official Remotion skills.** Install them when the user picks Remotion (`npx remotion skills add`). Follow them for project setup, compositions, Studio and rendering. Follow this skill for the look, the timing, the gates and the finish. When they disagree on how a video should look, this skill wins; on how to use the Remotion API, they win.
 5. **With the HyperFrames skills.** The same split (`npx skills add heygen-com/hyperframes`).
-6. **With other motion or design skills.** They may help with tooling. They never override the style bible.
+6. **With Blender.** Load a Blender Python (bpy) skill or MCP server if the agent has one, with the same split.
+7. **With other motion or design skills.** They may help with tooling. They never override the style bible.
 
 ## 2. Model strength
 

@@ -1,6 +1,8 @@
 ---
 name: celshorts
 description: Write, design and render original 10 to 120 second animated shorts that look like old hand-inked cartoon cels, drawn entirely in code with no AI image or video generators and no stock art. Dip-pen ink lines, 4 or 5 locked flat colours, caricatured casts, two-tone diagonal light, a camera that never stops moving, yellow word captions and an old-cartoon film finish. Use when the user wants an animated short, cartoon short, explainer, legend, history or true-story clip, or a YouTube Short, TikTok or Reel in a hand-inked, cel, vintage or old-cartoon style, or asks to turn a story, event or topic into a cartoon video made with code (Python, Remotion, Blender or HTML). Runs gated stages with user approval of the script and titles, the design sheet, and the shot list with a contact sheet, then renders, adds sound and audits fidelity.
+license: MIT
+compatibility: Requires Python 3.10 or later with Pillow, numpy and scipy, and ffmpeg with libx264. No GPU or browser needed for the default pipeline.
 ---
 
 # celshorts
@@ -47,7 +49,9 @@ This file is the workflow. The rules live in `references/`. Read each reference 
 | **HyperFrames** (HTML + GSAP) | The user works in plain HTML or already uses HyperFrames. |
 | **Blender Python** | Many characters or crowds, deep 3D camera moves, or the user asks for Blender. |
 
-If two fit, take the one higher in the table. Every pipeline meets the same contract (technical-pipelines.md section 1) and runs the same finish (`cel.py finish`). For Remotion or HyperFrames, also install and follow their official skills for setup and rendering; this skill keeps authority over the look, the timing and the gates.
+If two fit, take the one higher in the table. Every pipeline meets the same contract (technical-pipelines.md section 1) and runs the same finish (`cel.py finish`).
+
+For any renderer other than the kit, also load that renderer's own skills and follow them for setup, API use and rendering: the official Remotion skills (`npx skills add remotion-dev/skills`), the HyperFrames skills (`npx skills add heygen-com/hyperframes`), or a Blender Python skill or MCP server for Blender. This skill keeps authority over the look, the timing and the gates.
 
 ## Commands
 
@@ -188,7 +192,7 @@ Each item, with how to check it and how to fix it: quality-gates.md section 3.
 ## How this skill should be used by agents
 
 1. **Invocation:** the skill triggers on requests for a cartoon or animated short, an explainer, a legend or a true story in a hand-inked, cel, vintage or old-cartoon style, or a story turned into a video made with code. The first reply is the Stage 0 questions and nothing else.
-2. **With Remotion skills:** when the user picks Remotion, install the official Remotion skills (`npx remotion skills add`, or `npx skills add remotion-dev/skills`) and follow them for setup, compositions, Studio and rendering. This skill decides the look, the timing, the finish and the gates. The same split applies to the HyperFrames skills.
+2. **With renderer skills:** when the user picks Remotion, install the official Remotion skills (`npx remotion skills add`, or `npx skills add remotion-dev/skills`) and follow them for setup, compositions, Studio and rendering. This skill decides the look, the timing, the finish and the gates. The same split applies to the HyperFrames skills and to any Blender Python skill or MCP server.
 3. **Model strength:** Opus or Sonnet runs every stage. Haiku runs every stage with the Python kit by copying patterns from `assets/example/` and following claude-integration.md section 8 step by step. If a stronger model is available, give it the Stage 2 drawings and the Stage 7 review.
 
 ## Claude-specific guidance
