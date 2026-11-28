@@ -12,7 +12,8 @@ Contents: 1 How agents use this skill, 2 Model strength, 3 System prompt, 4 Cont
 4. **With the official Remotion skills.** Install them when the user picks Remotion (`npx remotion skills add`). Follow them for project setup, compositions, Studio and rendering. Follow this skill for the look, the timing, the gates and the finish. When they disagree on how a video should look, this skill wins; on how to use the Remotion API, they win.
 5. **With the HyperFrames skills.** The same split (`npx skills add heygen-com/hyperframes`).
 6. **With Blender.** Load a Blender Python (bpy) skill or MCP server if the agent has one, with the same split.
-7. **With other motion or design skills.** They may help with tooling. They never override the style bible.
+7. **With audio services.** For AI narration, sound effects and music, connect ElevenLabs (its hosted MCP or `npx skills add elevenlabs/skills`) or another service the user picks (captions-and-sound.md section 3). Use only their audio tools, never their image or video generation.
+8. **With other motion or design skills.** They may help with tooling. They never override the style bible.
 
 ## 2. Model strength
 
@@ -45,7 +46,7 @@ When making a hand-inked cel cartoon short, follow the celshorts skill.
 
 | Stage | Read |
 |---|---|
-| 0 | SKILL.md only; captions-and-sound.md section 2 if the voice path is unclear |
+| 0 | SKILL.md only; captions-and-sound.md sections 2 and 3 when the user asks about voices |
 | 1 | narrative-structure.md sections 1 to 5 |
 | 2 | style-bible.md, character-design.md, set-and-lighting.md |
 | 3 | narrative-structure.md sections 6 to 9, animation-principles.md |

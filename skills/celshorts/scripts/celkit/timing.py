@@ -1,14 +1,17 @@
 """celkit timing: a time for every word, so shots, acting and captions can hang on them.
 
-1 Voiceover + Whisper (faster-whisper or openai-whisper) with word timestamps, aligned to the script.
-2 Voiceover, no Whisper: the script's words spread across the speech by length, using the pauses
+1 Voiceover + a word-times file next to it (voice.words.json) from any tool with word timestamps:
+  a TTS service's alignment, ElevenLabs speech to text, Whisper run elsewhere. Aligned to the script.
+2 Voiceover + Whisper (faster-whisper or openai-whisper) with word timestamps, aligned to the script.
+3 Voiceover only: the script's words spread across the speech by length, using the pauses
   ffmpeg's silencedetect finds.
-3 No voice: about 1.1 s per caption chunk.
+4 No voice: about 1.1 s per caption chunk.
 """
 from __future__ import annotations
 
 import difflib
 import json
+import os
 import re
 import subprocess
 
@@ -75,6 +78,24 @@ def whisper_words(path: str):
         return None
 
 
+def sidecar_words(voice: str):
+    """Word times saved next to the voiceover as <name>.words.json: a list of {"word" or "text", "start",
+    "end"} in seconds, or {"words": [...]} as speech-to-text services return it. Entries whose "type" is
+    not "word" (spacing, audio events) are skipped. Returns (words or None, path)."""
+    path = os.path.splitext(voice)[0] + ".words.json"
+    if not os.path.exists(path):
+        return None, path
+    with open(path, encoding="utf-8") as fh:
+        data = json.load(fh)
+    items = data.get("words", []) if isinstance(data, dict) else data
+    heard = []
+    for w in items:
+        text = str(w.get("word", w.get("text", ""))).strip()
+        if text and w.get("type", "word") == "word":
+            heard.append({"word": text, "start": float(w["start"]), "end": float(w["end"])})
+    return heard or None, path
+
+
 def align(script: list[str], heard: list[dict]):
     """Keep the script's spelling, take times from what Whisper heard."""
     norm = lambda w: re.sub(r"[^a-z0-9']", "", w.lower())
@@ -112,6 +133,9 @@ def time_words(script: str, voice: str | None = None, method: str = "auto"):
     if not voice:
         return no_voice(script), "no voice: 1.1 s per caption chunk"
     words = script_words(script)
+    heard, src = sidecar_words(voice)
+    if heard:
+        return align(words, heard), f"word times from {os.path.basename(src)}"
     if method in ("auto", "whisper"):
         heard = whisper_words(voice)
         if heard:

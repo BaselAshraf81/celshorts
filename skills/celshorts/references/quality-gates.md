@@ -10,13 +10,13 @@ Three gates wait for the user's explicit yes. The rest are self-checks: run them
 
 | Stage | Gate | Pass when |
 |---|---|---|
-| 0 Intake | self-check | story, length, voice path, effects pack and references are all answered; `cel.py doctor` says ready, or the user approved the installs |
+| 0 Intake | self-check | story, length, voice option, effects pack, music and references are all answered; `cel.py doctor` says ready, or the user approved the installs |
 | 1 Script and titles | **user yes** | the user approves the script and picks a title; every unconfirmed fact was reported |
 | 2 Design sheet | **user yes** | the user approves the cast, the sets and the locked palette on the design sheet |
 | 3 Shot list and contact sheet | **user yes** | the user approves the shot list and the contact sheet of one still per shot |
 | 4 Technical plan | self-check | every shot's parts, variants, props and set layers exist or are planned; installs are approved; the render time is estimated |
 | 5 Build and render | self-check | stills reviewed (section 5); no FAIL in the audit's plan rows; the full render finished |
-| 6 Sound and composite | self-check | effects placed and dense enough; `final.mp4` has one video and one audio stream of equal length |
+| 6 Sound and composite | self-check | every event has a sound and the density passes; `final.mp4` has one video and one audio stream of equal length |
 | 7 Audit | **user yes** | no FAIL; every WARN explained; the fidelity score and the weaker-than-planned list delivered |
 
 A yes means the user said yes, approved, go, or picked an option. Silence, a question or "maybe" is not a yes. A change request sends the work back to the earliest stage it touches: a new line in the script reopens Stage 1, a new character reopens Stage 2.
@@ -36,7 +36,7 @@ A yes means the user said yes, approved, go, or picked an option. Silence, a que
 | Rhythm | CU, WIDE, INSERT and REACTION all used | WARN |
 | A second character reacts | in at least 25 percent of shots | FAIL |
 | No hard cuts | every shot after the first whips in | FAIL |
-| Sound density | 6 to 10 effects per 10 s (when there is sound) | WARN |
+| Sound density | 6 to 10 effects per 10 s | WARN |
 | Palette | 1 blue, 1 skin, 1 pale, 1 or 2 accents, all in range | WARN |
 | Heads per lead | neutral, blink, anger, shock, and smug or joy | FAIL |
 | Two hands per lead | parts `hand_l` and `hand_r` | WARN |

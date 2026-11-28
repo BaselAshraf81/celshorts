@@ -13,9 +13,9 @@ This file is the workflow. The rules live in `references/`. Read each reference 
 
 ## Rules that never bend
 
-1. Draw everything in code. No AI image or video generators, no stock art, no photos, no traced frames.
+1. Draw everything in code. No AI image or video generators, no stock art, no photos, no traced frames. AI audio (narration, sound effects, music) is allowed when the user picks it.
 2. Design a new, original cast for every story. Never copy a character from the user's references, from any existing show, or from another channel.
-3. Historical figures are fine as caricatures. Never draw a real living person.
+3. Historical figures are fine as caricatures. Never draw a real living person, and never clone or imitate a real person's voice.
 4. Never reuse a cast, a set or a palette from an earlier story.
 5. The style is fixed. Only the story, cast, sets and palette change.
 6. Ask before installing anything.
@@ -72,8 +72,9 @@ Also: `finish` (the old-cartoon pass and captions for frames from other renderer
 1. Ask the user, in one message:
    - **The story:** a true event, a legend, a "what if", or just a topic (then you pitch 5 story ideas).
    - **The length:** default 60 to 90 seconds, or a 10 second test scene. Anything from 10 to 120 s works.
-   - **The voice:** they upload their own voiceover, you write a script for them to record, or captions only with no voice.
-   - **Sound effects:** are they uploading a sound effects pack?
+   - **The voice:** they upload their own voiceover, you write a script for them to record, an AI narrator (captions-and-sound.md section 3), or captions only with no voice.
+   - **Sound effects:** are they uploading a sound effects pack? Without one, effects are generated (if they have a sound service) or synthesised by the kit. Every short has sound.
+   - **Music:** do they want a music bed? It is optional.
    - **References:** are they uploading any reference frames?
 2. Decide everything else yourself from the story: the cast, the era, the sets, the palette. Do not ask the user to choose these. The format is vertical 1080x1920 at 30 fps unless the user asks for horizontal.
 3. Run `cel.py doctor`. If something is missing, ask before installing it.
@@ -116,7 +117,7 @@ Gate (**user yes**): wait for approval of the cast, the sets and the locked pale
 
 Read narrative-structure.md sections 6 to 9 and animation-principles.md.
 
-1. Time the words: `cel.py timing story.py`. With a voice that is not recorded yet, plan on estimated times and re-time when the recording arrives.
+1. Time the words: `cel.py timing story.py`. With an AI narrator, generate the narration from the approved script now and save its word times (captions-and-sound.md section 3). With a voice that is not recorded yet, plan on estimated times and re-time when the recording arrives.
 2. Break the script into clauses. Every clause gets a shot with four things: who or what is on screen, an expression, a body action and a camera move. If a clause cannot be acted out, rewrite the clause and tell the user.
 3. Cycle close-up, wide, prop insert, reaction. Never the same framing twice in a row. A second character reacts on screen in at least a quarter of the shots. Pull wider whenever the body is acting.
 4. Pace: the picture changes about every 2.3 s, something new starts about every second, something moves in at least 95 percent of frames.
@@ -153,11 +154,12 @@ Gate (self-check): no FAIL in `cel.py audit`; the frames around whips and snaps 
 
 Read captions-and-sound.md sections 4 to 6.
 
-1. One effect per event: a whoosh on each whip, a sting on a shock, a hit under an impact, a chime on a reveal. Each effect's peak lands on its impact frame. About 8 per 10 s, all under the voice.
-2. Use the user's pack if they gave one. Otherwise ask whether to synthesise plain effects in code (`Story(synth_sfx=True)`), or render without effects.
-3. Add sound last, with the video stream copied. `cel.py render` does it; other pipelines use the ffmpeg lines in technical-pipelines.md section 7.
+1. One effect per event: a whoosh on each whip, a sting on a shock, a hit under an impact, a chime on a reveal, plus every other event that makes a noise. Each effect's peak lands on its impact frame. About 8 per 10 s, all under the voice.
+2. Sources, first match wins: a sound file named on the event, the user's pack (or one you generated with their sound service), then the kit's synthesised effects, which cover everything else. Silence only if the user asks for it.
+3. Music only if the user wanted it: `Story(music=...)`, kept under the voice and the effects.
+4. Add sound last, with the video stream copied. `cel.py render` does it; other pipelines use the ffmpeg lines in technical-pipelines.md section 7.
 
-Gate (self-check): `final.mp4` has one video and one audio stream of the same length; the audit's sound density passes.
+Gate (self-check): `final.mp4` has one video and one audio stream of the same length; every event has a sound; the audit's sound density passes.
 
 ## Stage 7: Quality audit and self-critique
 

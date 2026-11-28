@@ -1,6 +1,7 @@
 """celkit sound: one effect per event, each peak on its impact frame, about 8 per 10 seconds,
-all under the voice. Uses the user's sound effects pack; without one it can synthesise plain
-whoosh, sting, hit and chime sounds in code (ask the user first).
+all under the voice. Sounds come from, in order: a file named on the event itself, the user's (or a
+generated) sound effects pack sorted by file name, then plain whoosh, sting, hit and chime sounds
+synthesised in code. An optional music bed sits under everything.
 """
 from __future__ import annotations
 
@@ -20,6 +21,14 @@ KINDS = {
     "pop": ("pop", "bubble", "click", "blip"),
     "coin": ("coin", "cash", "money", "jingle"),
 }
+
+
+AUDIO_EXT = (".wav", ".mp3", ".ogg", ".flac", ".m4a", ".aac", ".opus")
+
+
+def is_file_kind(kind) -> bool:
+    """An event can name its own sound file instead of a kind: ("w:coin", "sfx/coin-clink.mp3")."""
+    return isinstance(kind, str) and os.path.splitext(kind)[1].lower() in AUDIO_EXT
 
 
 def decode(path: str, sr: int = SR) -> np.ndarray:
@@ -88,6 +97,12 @@ def place(events, pack=None, synthesize: bool = False, seed: int = 0):
     used = {}
     out = []
     for t, kind in sorted(events):
+        if is_file_kind(kind):
+            if not os.path.exists(kind):
+                raise FileNotFoundError(f"sound effect file not found: {kind}")
+            x = decode(kind)
+            out.append((max(0.0, t - peak_time(x)), x, os.path.splitext(os.path.basename(kind))[0], t))
+            continue
         files = (pack or {}).get(kind) or []
         if files:
             k = used.get(kind, 0)
@@ -106,8 +121,24 @@ def density(events, total: float):
     return 10.0 * len(events) / max(total, 1e-6)
 
 
-def mix(total: float, placed, voice: str | None = None, out_wav: str = "mix.wav", sfx_db: float = -9.0):
-    """Voice on top; effects about 9 dB under the voice's loud parts, ducked a further 4 dB while it talks."""
+def _bed(path: str, n: int, total: float) -> np.ndarray:
+    """The music track looped to cover the video, faded in over 0.5 s and out over the last 1.5 s."""
+    m = decode(path)
+    if not len(m):
+        return np.zeros(n, dtype=np.float32)
+    m = np.tile(m, int(math.ceil(n / len(m))))[:n]
+    m = m / (np.max(np.abs(m)) or 1.0) * 0.5
+    fade_in, fade_out, end = int(0.5 * SR), int(1.5 * SR), min(n, int(total * SR))
+    m[:fade_in] *= np.linspace(0, 1, min(fade_in, n), dtype=np.float32)
+    m[max(0, end - fade_out):end] *= np.linspace(1, 0, end - max(0, end - fade_out), dtype=np.float32)
+    m[end:] = 0
+    return m.astype(np.float32)
+
+
+def mix(total: float, placed, voice: str | None = None, out_wav: str = "mix.wav", sfx_db: float = -9.0,
+        music: str | None = None, music_db: float = -18.0):
+    """Voice on top; effects about 9 dB under the voice's loud parts, ducked a further 4 dB while it talks;
+    an optional music bed about 18 dB under the voice, ducked a further 8 dB while it talks."""
     n = int(total * SR) + SR
     bus = np.zeros(n, dtype=np.float32)
     for start, x, kind, t in placed:
@@ -115,6 +146,7 @@ def mix(total: float, placed, voice: str | None = None, out_wav: str = "mix.wav"
         seg = x[: max(0, n - i)]
         pk = np.max(np.abs(seg)) or 1.0
         bus[i:i + len(seg)] += seg / pk * 0.5
+    bed = _bed(music, n, total) if music else np.zeros(n, dtype=np.float32)
     if voice:
         v = decode(voice)[:n]
         v = np.pad(v, (0, n - len(v)))
@@ -124,9 +156,10 @@ def mix(total: float, placed, voice: str | None = None, out_wav: str = "mix.wav"
         talking = np.clip(env / (loud * 0.25 + 1e-6), 0, 1)
         duck = 10 ** (-4 * talking / 20)
         bus = bus * duck * loud * 2 * 10 ** (sfx_db / 20) / 0.5
-        out = v + bus
+        bed = bed * 10 ** (-8 * talking / 20) * loud * 2 * 10 ** (music_db / 20) / 0.5
+        out = v + bus + bed
     else:
-        out = bus * 10 ** (sfx_db / 20) * 1.6
+        out = bus * 10 ** (sfx_db / 20) * 1.6 + bed * 10 ** (music_db / 20) * 1.6
     pk = np.max(np.abs(out)) or 1.0
     if pk > 0.98:
         out = out / pk * 0.98

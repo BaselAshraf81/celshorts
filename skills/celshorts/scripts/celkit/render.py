@@ -48,6 +48,10 @@ def load_module(path: str):
     story.src_dir = os.path.dirname(path)
     if not os.path.isabs(story.out):
         story.out = os.path.join(story.src_dir, story.out)
+    for attr in ("voice", "sfx_pack", "music"):   # audio paths are relative to the story folder
+        val = getattr(story, attr, None)
+        if val and not os.path.isabs(val):
+            setattr(story, attr, os.path.join(story.src_dir, val))
     return mod
 
 
@@ -209,6 +213,8 @@ class Plan:
                 if at and at > 0.02:
                     ev.append((sp.start + at, "chime"))
             for t, kind in sp.shot.sfx:
+                if sound.is_file_kind(kind):   # an event with its own sound file, relative to the story folder
+                    kind = os.path.join(getattr(self.story, "src_dir", ""), kind)
                 ev.append((sp.start + resolve(t, sp, self.words), kind))
         return sorted(ev)
 
@@ -614,10 +620,10 @@ def render(story, jobs: int = 1, story_path: str | None = None, only=None):
     subprocess.run(["ffmpeg", "-y", "-v", "error", "-f", "concat", "-safe", "0", "-i", lst, "-c", "copy", video], check=True)
     final = os.path.join(story.out, "final.mp4")
     audio = None
-    if story.voice or story.sfx_pack or story.synth_sfx:
+    if story.voice or story.sfx_pack or story.synth_sfx or story.music:
         pack = sound.classify(story.sfx_pack) if story.sfx_pack else None
-        placed = sound.place(plan.sfx, pack, synthesize=story.synth_sfx and not pack, seed=story.seed)
-        audio = sound.mix(plan.total, placed, story.voice, os.path.join(story.out, "mix.wav"))
+        placed = sound.place(plan.sfx, pack, synthesize=story.synth_sfx, seed=story.seed)
+        audio = sound.mix(plan.total, placed, story.voice, os.path.join(story.out, "mix.wav"), music=story.music, music_db=story.music_db)
         report["sound"] = [{"kind": k, "impact": round(t, 2), "start": round(s, 3)} for s, _, k, t in placed]
     if audio:
         subprocess.run(["ffmpeg", "-y", "-v", "error", "-i", video, "-i", audio, "-map", "0:v", "-map", "1:a", "-c:v", "copy", "-c:a", "aac",

@@ -65,7 +65,7 @@ Rules:
 5. Verbs a body can act. Every sentence must survive the clause test (section 6).
 6. The closing line is a punch, not a moral lecture.
 
-If the user will record the voice, hand over the script with this note: "Read at about 3.5 words per second with almost no pauses. Send a WAV or MP3." Then time the words from the recording (captions-and-sound.md section 1).
+If the user will record the voice, hand over the script with this note: "Read at about 3.5 words per second with almost no pauses. Send a WAV or MP3." Then time the words from the recording (captions-and-sound.md section 1). With an AI narrator, generate the narration only after the script is approved (captions-and-sound.md section 3).
 
 ## 4. Fact-checking
 

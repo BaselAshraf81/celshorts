@@ -7,13 +7,17 @@
 5 the example plans and passes the plan rows of the audit
 6 a small finished still of the example renders
 7 a project scaffolded from the templates passes timing, design and audit
+8 word times load from a voice.words.json next to the voiceover
+9 the mix takes an event's own sound file and a music bed
 """
+import json
 import os
 import shutil
 import subprocess
 import sys
 import tempfile
 import time
+import wave
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SKILL = os.path.join(ROOT, "skills", "celshorts")
@@ -103,11 +107,54 @@ def template_project():
         shutil.rmtree(tmp, ignore_errors=True)
 
 
+def word_times_file():
+    from celkit.timing import time_words
+    tmp = tempfile.mkdtemp(prefix="cel-words-")
+    try:
+        with open(os.path.join(tmp, "voice.words.json"), "w", encoding="utf-8") as fh:
+            json.dump({"words": [{"text": "One", "start": 0.1, "end": 0.4, "type": "word"}, {"text": " ", "start": 0.4, "end": 0.5, "type": "spacing"},
+                                 {"text": "two", "start": 0.5, "end": 0.8, "type": "word"}, {"text": "three.", "start": 0.9, "end": 1.3, "type": "word"}]}, fh)
+        words, how = time_words("One two three.", os.path.join(tmp, "voice.mp3"))
+    finally:
+        shutil.rmtree(tmp, ignore_errors=True)
+    assert how == "word times from voice.words.json", how
+    assert [w["word"] for w in words] == ["One", "two", "three."] and words[2]["start"] == 0.9, words
+
+
+def tone(path, hz, seconds, sr=48000):
+    t = np.arange(int(seconds * sr)) / sr
+    pcm = (np.sin(2 * np.pi * hz * t) * np.exp(-t * 3) * 20000).astype(np.int16)
+    with wave.open(path, "wb") as w:
+        w.setnchannels(1)
+        w.setsampwidth(2)
+        w.setframerate(sr)
+        w.writeframes(pcm.tobytes())
+
+
+def music_and_event_file():
+    from celkit import sound
+    tmp = tempfile.mkdtemp(prefix="cel-mix-")
+    try:
+        clink, music, out = (os.path.join(tmp, n) for n in ("coin-clink.wav", "music.wav", "mix.wav"))
+        tone(clink, 1800, 0.3)
+        tone(music, 220, 1.0)
+        placed = sound.place([(0.5, clink), (1.2, "whoosh")], None, synthesize=True)
+        assert [p[2] for p in placed] == ["coin-clink", "whoosh"], [p[2] for p in placed]
+        sound.mix(2.0, placed, None, out, music=music)
+        with wave.open(out) as w:
+            a = np.frombuffer(w.readframes(w.getnframes()), dtype=np.int16)
+            assert abs(w.getnframes() / w.getframerate() - 2.0) < 0.01
+        assert np.abs(a[: 48000 // 4]).max() > 50, "no music under the first quarter second"
+    finally:
+        shutil.rmtree(tmp, ignore_errors=True)
+
+
 def main():
     tests = [("SVG has filled paths only", no_stroke), ("parts redraw identically", deterministic),
              ("palette refuses unknown tones", palette_lock), ("caption chunks are 1 to 3 words", chunks),
              ("example passes the plan audit", plan_audit), ("a small finished still renders", small_still),
-             ("template project runs timing, design and audit", template_project)]
+             ("template project runs timing, design and audit", template_project),
+             ("word times load from voice.words.json", word_times_file), ("mix takes an event file and a music bed", music_and_event_file)]
     t0, failed = time.time(), 0
     for name, fn in tests:
         t = time.time()

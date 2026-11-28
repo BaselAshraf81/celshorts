@@ -102,8 +102,8 @@ Texture helpers (style-bible.md section 3): `ticks`, `dots`, `pores`, `stubble`,
 | `Cam` | `Cam.push`, `Cam.pull`, `Cam.drift`, `Cam.orbit`, `Cam.punch_in` | animation-principles.md section 1 |
 | `Actor` | `Actor(char, x, y, scale=1, flip=False, cues=[(time, act)], z=0, start="calm", cadence=True)` | `.aim(*acts, zoom, eyes=0.38)`, `.where(part, act, point)` |
 | `Prop` | `Prop(name, fn, x, y, z=20, scale=1, on=(who, hand, anchor), appear=0, drop=True, spin=0)` | held: `x, y` offset from the anchor, `z` under the hand tucks it behind the fingers |
-| `Shot` | `Shot(name, set, framing, cam, actors, props, words=(first, last), seconds, defocus, whip, sfx, note)` | `framing`: CU, WIDE, INSERT, REACTION or MEDIUM |
-| `Story` | `Story(title, palette, script, shots, size=(1080, 1920), fps=30, seed=7, voice, sfx_pack, synth_sfx=False, captions=True, upper_captions=False, out="build", finish={})` | `finish` overrides the finish defaults |
+| `Shot` | `Shot(name, set, framing, cam, actors, props, words=(first, last), seconds, defocus, whip, sfx, note)` | `framing`: CU, WIDE, INSERT, REACTION or MEDIUM; `sfx=[(time, kind or file)]` |
+| `Story` | `Story(title, palette, script, shots, size=(1080, 1920), fps=30, seed=7, voice, sfx_pack, synth_sfx=True, music, music_db=-18, captions=True, upper_captions=False, out="build", finish={})` | audio paths are relative to the story folder; `finish` overrides the finish defaults |
 
 Times in cues, props, punch-ins and fog starts are seconds from the shot's start, or words: `"w:coin"`, `"w12"`.
 

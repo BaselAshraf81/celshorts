@@ -93,9 +93,12 @@ class Story:
     size: tuple = (1080, 1920)
     fps: int = 30
     seed: int = 7
-    voice: str | None = None       # path to the voiceover
-    sfx_pack: str | None = None    # folder of sound effects
-    synth_sfx: bool = False        # plain synthesised effects when there is no pack (ask first)
+    voice: str | None = None       # the voiceover, relative to the story folder; word times come from
+                                   # voice.words.json next to it, else Whisper, else spread by length
+    sfx_pack: str | None = None    # folder of sound effects, sorted into kinds by file name
+    synth_sfx: bool = True         # synthesise plain effects for every event nothing else covers
+    music: str | None = None       # optional music bed, relative to the story folder
+    music_db: float = -18.0        # music level against the voice's loud parts (ducked further while it talks)
     captions: bool = True
     upper_captions: bool = False
     out: str = "build"
